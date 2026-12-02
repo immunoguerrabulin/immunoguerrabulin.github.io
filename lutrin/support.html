@@ -1,5 +1,6 @@
 ---
 layout: null
+permalink: /lutrin/support.html
 nav: false
 search_exclude: true
 sitemap: false
@@ -11,51 +12,219 @@ sitemap: false
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Support – Lutrin, Sheet Music Reader for iPad</title>
-<meta name="description" content="Help with Lutrin, the free sheet music reader for iPad: importing music, markings, setlists, Stage, page-turn pedals and backups.">
+<meta name="description" content="Help with Lutrin for iPad: full-page and half-page turns, a Bach Prelude example, importing music, markings, pedals and backups.">
 <style>
   body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color: #1C1B19; background: #FBF8F1; margin: 0; }
   main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
-  h1 { font-size: 32px; margin: 0 0 24px; } h2 { font-size: 21px; margin-top: 36px; } h3 { font-size: 17px; margin: 22px 0 4px; }
+  h1 { font-size: 32px; margin: 0 0 24px; } h2 { font-size: 21px; margin-top: 36px; } h3 { font-size: 18px; margin: 24px 0 8px; }
   a { color: #1F6F66; } nav { margin-bottom: 32px; } nav a { margin-right: 18px; }
   .contact { background: #DDEDE9; border-radius: 12px; padding: 16px 20px; }
+  .muted, figcaption { color: #5E5A52; font-size: 15px; }
+  details { border-top: 1px solid #D8D4CA; }
+  details:last-of-type { border-bottom: 1px solid #D8D4CA; }
+  summary { padding: 19px 4px; font-weight: 600; cursor: pointer; }
+  summary::marker { color: #1F6F66; }
+  .answer { padding: 0 4px 22px; }
+  .answer > :first-child { margin-top: 0; }
+  li + li { margin-top: 8px; }
+  a:focus-visible, summary:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #1F6F66; outline-offset: 4px; }
+  .example { margin-top: 24px; padding: 20px; background: #F1EEE6; border-radius: 12px; }
+  .example h3 { margin-top: 0; }
+  fieldset { border: 0; margin: 16px 0; padding: 0; }
+  legend { font-size: 15px; margin-bottom: 8px; }
+  .turn-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .turn-options label { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border: 1px solid #C6C4BB; border-radius: 8px; cursor: pointer; }
+  input { accent-color: #1F6F66; }
+  figure { margin: 20px 0 0; }
+  .score-view { --split: 45.07125891%; position: relative; max-width: 440px; margin: 0 auto; background: #fff; box-shadow: 0 2px 12px #1C1B1914; overflow: hidden; }
+  .score-view img { display: block; width: 100%; height: auto; }
+  .score-view .incoming { position: absolute; inset: 0; visibility: hidden; }
+  .score-view[data-frame="half"] .incoming { visibility: visible; clip-path: inset(0 0 calc(100% - var(--split)) 0); }
+  .score-view[data-frame="second"] .incoming { visibility: visible; }
+  .score-view[data-frame="half"]::after { content: ""; position: absolute; top: var(--split); left: 0; right: 0; border-top: 2px dashed #1F6F66; }
+  .turn-status { min-height: 3.2em; margin: 16px 0 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  button { font: inherit; padding: 10px 16px; min-height: 44px; border: 1px solid #1F6F66; border-radius: 8px; color: #1F6F66; background: #fff; cursor: pointer; }
+  button.primary { background: #1F6F66; color: #fff; }
+  button:disabled { cursor: default; opacity: .45; }
+  .score-pages { margin-top: 20px; }
+  .score-pages img { display: block; width: 100%; height: auto; border: 1px solid #D8D4CA; box-sizing: border-box; }
+  .page-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 16px; }
+  figcaption { margin-top: 10px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) { main { padding: 32px 18px 56px; } .example { padding: 14px; } .page-grid { grid-template-columns: 1fr; } }
   footer { margin-top: 40px; color: #5E5A52; font-size: 14px; } a { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <main>
-<nav><a href="index.html">Lutrin</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<nav aria-label="Lutrin"><a href="index.html">Lutrin</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a></nav>
 <h1>Lutrin Support</h1>
 
-<p class="contact">Questions, problems or ideas? E-mail Jose Luis Guerra at <a href="mailto:joseguerra587@gmail.com">joseguerra587@gmail.com</a>. Please include your iPad model and iPadOS version (Settings › General › About), and if something went wrong, what you did just before.</p>
+<p class="contact"><strong>E-mail Jose</strong><br>joseguerra587 at gmail.com</p>
 
-<h2>Getting started</h2>
-<h3>How do I add music?</h3>
+<h2>Help with Lutrin</h2>
+<p class="muted">Tap a question to open the guide.</p>
+
+<details id="page-turns">
+<summary>Can I turn a full page or half a page?</summary>
+<div class="answer">
+<p>Yes. <strong>Full-page turns</strong> are the default: each advance takes you to the next page. <strong>Half-page turns</strong> in Stage let you see the start of the next page while you finish the current one.</p>
+<ol>
+  <li>Open your part in <strong>Rehearse</strong> and go to the page you want to turn from.</li>
+  <li>Tap the part title at the top and choose <strong>Half-Page Turn Here</strong>.</li>
+  <li>Open <strong>Stage</strong>. Your first advance shows the top of the next page while the bottom of the current page stays visible. Advance again to show the next page in full.</li>
+</ol>
+<p>To use half-page turns across your library, turn on <strong>Settings › Turning › Half-page turns on every page</strong>. To return to full-page turns, turn that setting off and clear any individual <strong>Half-Page Turn Here</strong> marks.</p>
+<p class="muted">For an individual <strong>Half-Page Turn Here</strong> mark, Lutrin uses a gap between systems. If no suitable split is available, that turn stays full-page. When turning a whole two-page spread, mark the right-hand page.</p>
+
+<section class="example" aria-labelledby="bach-title">
+<h3 id="bach-title">Try it with Bach</h3>
+<p>Partita No. 3 in E major, BWV 1006 · Prelude (Preludio)</p>
+<p class="muted">An interactive score illustration of the page-turn sequence, not an app screenshot.</p>
+<div id="interactive-example" hidden>
+<fieldset>
+<legend>Choose a turning mode</legend>
+<div class="turn-options">
+<label><input type="radio" name="turn-mode" value="full" checked> Full page</label>
+<label><input type="radio" name="turn-mode" value="half"> Half page</label>
+</div>
+</fieldset>
+<div id="score-view" class="score-view" data-frame="first" role="img" aria-label="Page 1 of Bach’s Prelude, shown in full.">
+<img src="scores/bach-prelude-page-1.png" alt="" width="1191" height="1684">
+<img class="incoming" src="scores/bach-prelude-page-2.png" alt="" width="1191" height="1684">
+</div>
+<p id="turn-status" class="turn-status" role="status" aria-live="polite" aria-atomic="true">Page 1 in full. Select Next turn to see page 2.</p>
+<div class="controls">
+<button id="previous-turn" type="button" disabled>Back</button>
+<button id="next-turn" class="primary" type="button">Next turn</button>
+<button id="reset-turn" type="button" disabled>Start again</button>
+</div>
+</div>
+<noscript><p>Full-page: page 1 → page 2. Half-page: page 1 → top of page 2 above the bottom of page 1 → page 2 in full.</p></noscript>
+<details class="score-pages">
+<summary>View the two score pages</summary>
+<div class="page-grid">
+<figure><a href="scores/bach-prelude-page-1.png"><img src="scores/bach-prelude-page-1.png" alt="First page of Bach’s Partita No. 3, Prelude, for solo violin." width="1191" height="1684" loading="lazy"></a><figcaption>Page 1 · Tap to enlarge.</figcaption></figure>
+<figure><a href="scores/bach-prelude-page-2.png"><img src="scores/bach-prelude-page-2.png" alt="Second page of Bach’s Partita No. 3, Prelude, for solo violin." width="1191" height="1684" loading="lazy"></a><figcaption>Page 2 · Tap to enlarge.</figcaption></figure>
+</div>
+</details>
+<p class="muted">Score: J. S. Bach, typeset by Hajo Dezelski © 2008, via the <a href="https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_1/">Mutopia Project</a>. Score images and the combined score illustration are available under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Pages were rendered as images and portions combined to illustrate a half-page turn.</p>
+</section>
+</div>
+</details>
+
+<details>
+<summary>How do I add music?</summary>
+<div class="answer">
 <p>In the Library, tap <strong>+</strong> to import PDFs or photos from Files, or to scan a paper part with the camera. You can also open a PDF in Files or Mail and share it to Lutrin. To try the app with nothing of your own, tap <strong>Add Sample Score</strong> in the Library.</p>
-<h3>How do I turn pages?</h3>
-<p>Tap the right edge of the page to go forward and the left edge to go back. You can also use a Bluetooth page-turn pedal; see "Pedals" below.</p>
+</div>
+</details>
 
-<h2>Markings</h2>
-<h3>How do I write on the music?</h3>
-<p>Open a piece in Rehearse and use Apple Pencil. Choose a pen, highlighter or eraser from the palette, or add stamps such as bowings and fingerings. Markings can go on separate layers, so you can show or hide, for example, your teacher's markings.</p>
-
-<h2>Setlists and Stage</h2>
-<h3>How do I play a concert from a setlist?</h3>
-<p>Make a setlist in Setlists, add your pieces in order, then tap <strong>Stage</strong>. Stage hides everything except the music, and pages turn with a tap or a pedal. Tap the middle of the page to show the button that leaves Stage.</p>
-<h3>Can pages follow repeats and jumps?</h3>
-<p>Yes. Mark the repeats, D.S., D.C., codas and cuts once, and Stage turns the pages in playing order.</p>
-
-<h2>Pedals</h2>
+<details>
+<summary>How do I turn pages with a tap or pedal?</summary>
+<div class="answer">
+<p>Tap the right edge of the page to go forward and the left edge to go back.</p>
 <p>For pedals in keyboard mode, pair the pedal in the iPad's Settings › Bluetooth, then check it in Lutrin › Settings › Pedals. For Bluetooth MIDI pedals, connect in Lutrin › Settings › Pedals › Bluetooth MIDI Devices…, then assign actions in MIDI Pedals.</p>
+</div>
+</details>
 
-<h2>Practice</h2>
+<details>
+<summary>How do I write on the music?</summary>
+<div class="answer">
+<p>Open a piece in Rehearse and use Apple Pencil. Choose a pen, highlighter or eraser from the palette, or add stamps such as bowings and fingerings. Markings can go on separate layers, so you can show or hide, for example, your teacher's markings.</p>
+</div>
+</details>
+
+<details>
+<summary>How do I play a concert from a setlist?</summary>
+<div class="answer">
+<p>Make a setlist in Setlists, add your pieces in order, then tap <strong>Stage</strong>. Stage hides everything except the music, and pages turn with a tap or a pedal. Tap the middle of the page to show the button that leaves Stage.</p>
+</div>
+</details>
+
+<details>
+<summary>Can pages follow repeats and jumps?</summary>
+<div class="answer">
+<p>Yes. Mark the repeats, D.S., D.C., codas and cuts once, and Stage turns the pages in playing order.</p>
+</div>
+</details>
+
+<details>
+<summary>Where are the practice tools?</summary>
+<div class="answer">
 <p>Open a piece in Practice for the metronome, tuner, recorder, practice log and piano keyboard. The tuner and recorder ask for microphone access the first time.</p>
+</div>
+</details>
 
-<h2>Backups and moving to a new iPad</h2>
+<details>
+<summary>How do I back up or move to a new iPad?</summary>
+<div class="answer">
 <p>Lutrin makes backups of your whole library automatically and keeps them in Files › Lutrin › Backups. Copy a backup to iCloud Drive, a computer or a USB drive to keep it safe. On a new iPad, install Lutrin, put the backup file into Files › Lutrin › Backups, then choose it in Lutrin › Settings › Backups and tap <strong>Restore</strong>.</p>
+</div>
+</details>
 
-<h2>Privacy</h2>
+<details>
+<summary>What about privacy?</summary>
+<div class="answer">
 <p>Lutrin has no accounts, advertising, analytics or tracking, and does not send your library to the developer. See the <a href="privacy.html">Privacy Policy</a> for details, including external websites and cloud file imports.</p>
+</div>
+</details>
 <footer>© 2026 Jose Luis Guerra</footer>
 </main>
+<script>
+(() => {
+  const example = document.getElementById('interactive-example');
+  const view = document.getElementById('score-view');
+  const status = document.getElementById('turn-status');
+  const back = document.getElementById('previous-turn');
+  const next = document.getElementById('next-turn');
+  const reset = document.getElementById('reset-turn');
+  let mode = 'full';
+  let step = 0;
+
+  function render() {
+    const last = mode === 'half' ? 2 : 1;
+    const frame = step === 0 ? 'first' : step === last ? 'second' : 'half';
+    view.dataset.frame = frame;
+    const messages = {
+      first: mode === 'half'
+        ? 'Page 1 in full. Next turn brings in the top of page 2.'
+        : 'Page 1 in full. Next turn shows page 2 in full.',
+      half: 'Half-page turn: the top of page 2 is ready above the bottom of page 1. Next turn shows page 2 in full.',
+      second: 'Page 2 in full. You have reached the end of this two-page example.'
+    };
+    status.textContent = messages[frame];
+    view.setAttribute('aria-label', messages[frame]);
+    back.disabled = step === 0;
+    next.disabled = step === last;
+    reset.disabled = step === 0;
+  }
+
+  document.querySelectorAll('input[name="turn-mode"]').forEach(input => {
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+      mode = input.value;
+      step = 0;
+      render();
+    });
+  });
+  next.addEventListener('click', () => {
+    step = Math.min(step + 1, mode === 'half' ? 2 : 1);
+    render();
+  });
+  back.addEventListener('click', () => { step = Math.max(0, step - 1); render(); });
+  reset.addEventListener('click', () => { step = 0; render(); });
+  example.hidden = false;
+  render();
+
+  function revealLinkedGuide() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }
+  revealLinkedGuide();
+  window.addEventListener('hashchange', revealLinkedGuide);
+})();
+</script>
 </body>
 </html>

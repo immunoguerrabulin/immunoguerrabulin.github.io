@@ -1,0 +1,14 @@
+J. S. Bach — Partita No. 3 in E major, BWV 1006, 1. Preludio.
+Typeset by Hajo Dezelski © 2008, via the Mutopia Project.
+Based on Bach-Gesellschaft Edition 1879 Band 27.1.
+Mutopia reference: Mutopia-2008/07/13-1469.
+Source: https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_1/
+PDF: https://www.mutopiaproject.org/ftp/BachJS/BWV1006/bwv-1006_1/bwv-1006_1-a4.pdf
+License: Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+bach-prelude-page-1.png and bach-prelude-page-2.png are full-page renders
+of PDF pages 1 and 2 at 144 dpi (1191 × 1684), with no notation changes.
+The website combines portions of these two pages as a half-page-turn
+illustration. These score images and the combined score illustration
+are distributed under the same CC BY-SA 3.0 license.
